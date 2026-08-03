@@ -1,6 +1,17 @@
 import math
 
 
+def _validar_entero(n) -> None:
+    """
+    Comprueba que la entrada sea un entero válido antes de evaluar primalidad.
+
+    Centralizar la validación facilita mantener un único criterio de entrada
+    y evita repetir la misma lógica si la función crece en el futuro.
+    """
+    if not isinstance(n, int):
+        raise ValueError("El argumento debe ser un número entero.")
+
+
 def es_primo(n: int) -> bool:
     """
     Determina si un número entero es primo.
@@ -22,37 +33,36 @@ def es_primo(n: int) -> bool:
     ------
     ValueError
         Si n no es un número entero.
-    """
-    # Validar que el argumento sea un entero
-    if not isinstance(n, int):
-        raise ValueError("El argumento debe ser un número entero.")
 
-    # Por definición, los primos son enteros positivos mayores que 1
+    Notes
+    -----
+    Casos borde contemplados:
+    - Enteros menores que 2 (0, 1, negativos) retornan False.
+    - El valor 2 retorna True (único primo par).
+    - Los pares mayores que 2 retornan False sin evaluar más divisores.
+    - En Python, bool hereda de int; es_primo(True) equivale a es_primo(1).
+    """
+    _validar_entero(n)
+
+    # --- Salidas tempranas: casos resueltos sin recorrer divisores ---
     if n < 2:
         return False
 
-    # Caso trivial: 2 es el único número par que cumple la definición de primo
     if n == 2:
         return True
 
-    # Optimización: todo par mayor que 2 tiene al menos el divisor 2,
-    # por lo que puede descartarse sin entrar al bucle principal
+    # Todo par > 2 tiene divisor 2; se descarta antes del bucle principal
     if n % 2 == 0:
         return False
 
-    # Solo hace falta probar divisores hasta √n: si n = a × b y a ≤ b,
-    # entonces a ≤ √n. Si ningún entero hasta √n divide a n, tampoco
-    # existirá un divisor mayor (sería su par complementario).
+    # --- Búsqueda de divisores impares hasta √n ---
+    # Si n = a × b con a ≤ b, entonces a ≤ √n. Basta comprobar hasta ahí.
     limite = math.isqrt(n)
 
-    # Recorrer únicamente candidatos impares (3, 5, 7, …).
-    # Ya descartamos los pares; esto reduce a la mitad las iteraciones.
     for divisor in range(3, limite + 1, 2):
         if n % divisor == 0:
-            # Encontrado un divisor distinto de 1 y n → no es primo
             return False
 
-    # Ningún divisor en el rango probado: n es primo
     return True
 
 
