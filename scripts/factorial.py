@@ -41,7 +41,7 @@ def calcular_factorial(n: int) -> int:
 
 
 if __name__ == "__main__":
-    # Ejemplo 1: factorial de 0
+    # Ejemplo 1: factorial de 0 (caso base)
     print(f"0! = {calcular_factorial(0)}")
 
     # Ejemplo 2: factorial de 5
@@ -49,3 +49,15 @@ if __name__ == "__main__":
 
     # Ejemplo 3: factorial de 7
     print(f"7! = {calcular_factorial(7)}")
+
+    # Ejemplo 4: validación con número negativo
+    try:
+        calcular_factorial(-3)
+    except ValueError as e:
+        print(f"Error con -3: {e}")
+
+    # Ejemplo 5: validación con un valor que no es entero
+    try:
+        calcular_factorial(4.5)
+    except ValueError as e:
+        print(f"Error con 4.5: {e}")
